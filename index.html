@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veda AI | Royal Library of Ancient Wisdom</title>
+    <meta name="description"
+        content="Explore the ancient wisdom of Vedas, Puranas, and divine scriptures through an AI-powered conversational ecosystem.">
+    <meta name="theme-color" content="#0a0705">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Urbanist:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-bright: #ffdf00;
+            --gold-muted: #b5a48b;
+            --royal-bg: #0a0705;
+            --sidebar-bg: rgba(15, 12, 10, 0.85);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(212, 175, 55, 0.25);
+            --text-primary: #f8f4eb;
+            --text-secondary: #d1c4b2;
+            --transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            --accent-radius: 4px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--royal-bg);
+            color: var(--text-primary);
+            font-family: 'Urbanist', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background-image:
+                radial-gradient(circle at 50% 50%, rgba(20, 15, 10, 0.8), var(--royal-bg)),
+                url('https://www.transparenttextures.com/patterns/dark-matter.png');
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        /* --- Welcome Screen --- */
+        #welcomeOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: var(--transition);
+            background-image:
+                linear-gradient(to bottom, rgba(10, 7, 5, 0.7), rgba(10, 7, 5, 0.9)),
+                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        #welcomeOverlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+
+        .welcome-content {
+            max-width: 900px;
+            padding: 4rem;
+            background: rgba(10, 7, 5, 0.4);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--accent-radius);
+            position: relative;
+            animation: fadeIn 2s ease;
+        }
+
+        .welcome-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.8rem;
+            text-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+        }
+
+        .welcome-subtitle {
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        .enter-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 1.2rem 4rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enter-btn:hover {
+            background: var(--gold);
+            color: black;
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .decoration-mandala {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 60s linear infinite;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            to {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        /* --- Main App Layout --- */
+        .app-container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.5s ease;
+            position: relative;
+        }
+
+        .app-container.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 380px;
+            background: var(--sidebar-bg);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .sidebar-header {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--glass-border);
+            position: relative;
+        }
+
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 25px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .mobile-toggle:hover {
+            background: var(--gold);
+            color: black;
+        }
+
+        .sidebar-header h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.8rem;
+            letter-spacing: 0.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-nav {
+            display: flex;
+            padding: 1rem;
+            gap: 1rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .cat-btn {
+            padding: 0.7rem 1.2rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--gold-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.3s;
+            font-family: 'Cinzel', serif;
+        }
+
+        .cat-btn.active,
+        .cat-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .bot-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            list-style: none;
+        }
+
+        .bot-item {
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            background: var(--glass);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .bot-item:hover {
+            background: rgba(212, 175, 55, 0.08);
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateX(10px);
+        }
+
+        .bot-item.active {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .bot-icon-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Chat Window */
+        .main-chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                linear-gradient(rgba(10, 7, 5, 0.85), rgba(10, 7, 5, 0.85)),
+                url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1968&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .chat-header {
+            padding: 2rem 4rem;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(15px);
+            background: rgba(10, 7, 5, 0.6);
+        }
+
+        .chat-header h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 2rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .chat-window {
+            flex: 1;
+            padding: 4rem;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            margin-bottom: 3rem;
+            max-width: 85%;
+            animation: slideUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            opacity: 0;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message-box {
+            padding: 2rem;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .user .message-box {
+            background: linear-gradient(135deg, var(--gold), #b38b1d);
+            color: #0c0905;
+            border-radius: 8px 8px 0 8px;
+            font-weight: 600;
+        }
+
+        .bot .message-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            border-radius: 8px 8px 8px 0;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+        }
+
+        .message-info {
+            font-size: 0.8rem;
+            color: var(--gold-muted);
+            margin-top: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        blockquote {
+            border-left: 3px solid var(--gold);
+            margin: 2rem 0;
+            padding: 1.5rem 2rem;
+            background: rgba(212, 175, 55, 0.05);
+            font-style: italic;
+            font-family: 'Cinzel', serif;
+            color: var(--gold-bright);
+        }
+
+        /* Input Area */
+        .input-area {
+            padding: 3rem 4rem;
+            background: linear-gradient(to top, rgba(10, 7, 5, 0.9), transparent);
+        }
+
+        .input-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            padding: 0.8rem;
+            transition: 0.4s;
+            backdrop-filter: blur(5px);
+        }
+
+        .input-container:focus-within {
+            border-color: var(--gold);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.15);
+        }
+
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            padding: 1rem 1.5rem;
+            font-size: 1.2rem;
+            font-family: 'Urbanist', sans-serif;
+        }
+
+        .send-btn {
+            background: var(--gold);
+            border: none;
+            color: black;
+            padding: 0 2.5rem;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            transition: 0.4s;
+            letter-spacing: 0.1rem;
+        }
+
+        .send-btn:hover {
+            background: var(--gold-bright);
+            transform: scale(1.05);
+        }
+
+        .typing-indicator {
+            font-size: 0.9rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-family: 'Cinzel', serif;
+            display: none;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -380px;
+                height: 100%;
+                width: 300px;
+                box-shadow: 20px 0 50px rgba(0, 0, 0, 0.5);
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .main-chat {
+                width: 100%;
+            }
+
+            .chat-header {
+                padding: 1.5rem 1.5rem 1.5rem 5rem;
+            }
+
+            .chat-header h1 {
+                font-size: 1.4rem;
+            }
+
+            .chat-window {
+                padding: 1.5rem;
+            }
+
+            .message {
+                max-width: 95%;
+            }
+
+            .message-box {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+
+            .input-area {
+                padding: 1rem;
+            }
+
+            .welcome-logo {
+                font-size: 3rem;
+                letter-spacing: 0.3rem;
+            }
+
+            .welcome-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .enter-btn {
+                padding: 1rem 2rem;
+            }
+
+            .bot-item:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="welcomeOverlay">
+        <div class="decoration-mandala"></div>
+        <div class="welcome-content">
+            <h1 class="welcome-logo">VEDA AI</h1>
+            <p class="welcome-subtitle">A Cosmic Reservoir of Ancient Wisdom</p>
+            <div style="margin-bottom: 3rem; color: var(--gold-muted); font-style: italic;">
+                "Deep in the soul of the cosmos, the truth remains unchanged."
+            </div>
+            <button class="enter-btn" onclick="enterEcosystem()">ENTER THE SANCTUM</button>
+        </div>
+    </div>
+
+    <div class="app-container" id="appContainer">
+        <button class="mobile-toggle" onclick="toggleSidebar()">ARCHIVE</button>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>THE ARCHIVE</h2>
+                <div style="font-size: 0.75rem; color: var(--gold); letter-spacing: 0.4rem; font-family: 'Cinzel';">
+                    SACRED TEXTS</div>
+            </div>
+
+            <nav class="category-nav">
+                <button class="cat-btn active" onclick="filterBots('All')">ALL</button>
+                <button class="cat-btn" onclick="filterBots('Vedas')">VEDAS</button>
+                <button class="cat-btn" onclick="filterBots('Puranas')">PURANAS</button>
+                <button class="cat-btn" onclick="filterBots('Characters')">GODS</button>
+                <button class="cat-btn" onclick="filterBots('Knowledge')">VEDANGAS</button>
+            </nav>
+
+            <ul class="bot-list" id="botList"></ul>
+        </aside>
+
+        <main class="main-chat">
+            <header class="chat-header">
+                <div id="activeBotTitle">
+                    <h1 id="botTitleDisplay">VEDA AI</h1>
+                    <span id="activeBotSource"
+                        style="font-size: 0.85rem; color: var(--gold-muted); letter-spacing: 0.2rem; font-family: 'Cinzel';">SELECT
+                        A DIVINE VOICE</span>
+                </div>
+            </header>
+
+            <div class="chat-window" id="chatWindow">
+                <!-- Messages populate here -->
+            </div>
+
+            <div class="input-area">
+                <div id="typingIndicator" class="typing-indicator">The Oracle is consulting the scrolls...</div>
+                <div class="input-container">
+                    <input type="text" id="userInput" placeholder="Seekers may ask their questions here..."
+                        autocomplete="off">
+                    <button class="send-btn" id="sendBtn">SEEK</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || !window.location.hostname)
+            ? 'http://localhost:8000'
+            : window.location.origin; // Same origin for Vercel deployment
+
+        let allBots = [];
+        let activeBotId = null;
+        let currentFilter = 'All';
+
+        function enterEcosystem() {
+            document.getElementById('welcomeOverlay').classList.add('hidden');
+            document.getElementById('appContainer').classList.add('visible');
+            init();
+        }
+
+        async function init() {
+            const botList = document.getElementById('botList');
+            botList.innerHTML = '<div style="padding: 2rem; color: var(--gold); text-align: center;">Consulting the Archive...</div>';
+
+            try {
+                const res = await fetch(`${API_URL}/bots`);
+                if (!res.ok) throw new Error("Backend unreachable");
+                allBots = await res.json();
+                renderBots();
+
+                // Select first bot by default
+                if (allBots.length > 0) {
+                    selectBot(allBots[0].id);
+                }
+                console.log("Archive synchronization complete.");
+            } catch (err) {
+                console.error("Communication error with the Sanctum:", err);
+                // Better fallback with real IDs to test UI
+                allBots = [
+                    { id: 'rigveda', name: 'Rigveda', category: 'Vedas', icon: '🔥', target_name: 'Rigveda' },
+                    { id: 'yajurveda', name: 'Yajurveda', category: 'Vedas', icon: '🍚', target_name: 'Yajurveda' }
+                ];
+                renderBots();
+                if (allBots.length > 0) {
+                    selectBot(allBots[0].id);
+                }
+
+                // Notify user about backend status
+                const indicator = document.createElement('div');
+                indicator.style.cssText = "position: fixed; bottom: 10px; right: 10px; background: rgba(255,0,0,0.2); padding: 5px 10px; font-size: 0.7rem; color: #ff6b6b; border: 1px solid #ff6b6b; z-index: 2000;";
+                indicator.innerText = "OFFLINE: Backend not found at " + API_URL;
+                document.body.appendChild(indicator);
+            }
+        }
+
+        function filterBots(category) {
+            currentFilter = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                const btnText = btn.innerText.toUpperCase();
+                const isMatch = btnText === category.toUpperCase() ||
+                    (category === 'Characters' && btnText === 'GODS') ||
+                    (category === 'Knowledge' && btnText === 'VEDANGAS');
+                btn.classList.toggle('active', isMatch);
+            });
+            renderBots();
+        }
+
+        function renderBots() {
+            const list = document.getElementById('botList');
+            const filtered = currentFilter === 'All' ? allBots : allBots.filter(b => b.category === currentFilter);
+
+            list.innerHTML = filtered.map(bot => `
+                <li class="bot-item ${bot.id === activeBotId ? 'active' : ''}" onclick="selectBot('${bot.id}')">
+                    <div class="bot-icon-circle">${bot.icon}</div>
+                    <div class="bot-info">
+                        <div style="font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--gold); letter-spacing: 0.1rem; font-weight: 700;">${bot.name.toUpperCase()}</div>
+                        <div style="font-size: 0.75rem; color: var(--gold-muted); font-weight: 600;">${bot.category.toUpperCase()}</div>
+                    </div>
+                </li>
+            `).join('');
+        }
+
+        function selectBot(id) {
+            activeBotId = id;
+            const bot = allBots.find(b => b.id === id);
+            if (bot) {
+                document.getElementById('botTitleDisplay').innerText = bot.name.toUpperCase();
+                document.getElementById('activeBotSource').innerText = bot.target_name.toUpperCase();
+            }
+            renderBots();
+
+            // Auto-close sidebar on mobile after selection
+            if (window.innerWidth <= 900) {
+                toggleSidebar(false);
+            }
+        }
+
+        function toggleSidebar(force) {
+            const sidebar = document.getElementById('sidebar');
+            if (typeof force === 'boolean') {
+                sidebar.classList.toggle('open', force);
+            } else {
+                sidebar.classList.toggle('open');
+            }
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            if (!message || !activeBotId) return;
+
+            addMessage(message, 'user');
+            input.value = '';
+
+            const indicator = document.getElementById('typingIndicator');
+            indicator.style.display = 'block';
+
+            try {
+                const res = await fetch(`${API_URL}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ bot_id: activeBotId, message: message })
+                });
+                const data = await res.json();
+                indicator.style.display = 'none';
+                addMessage(data.response, 'bot', data.model);
+            } catch (err) {
+                indicator.style.display = 'none';
+                addMessage("The cosmic connection has been severed. Re-entry required.", 'bot');
+            }
+        }
+
+        function addMessage(text, side, model) {
+            const win = document.getElementById('chatWindow');
+            const div = document.createElement('div');
+            div.className = `message ${side}`;
+
+            let formatted = text.replace(/^> (.*$)/gim, '<blockquote>$1</blockquote>');
+            // Basic markdown bold/italic
+            formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+            formatted = formatted.replace(/\*(.*?)\*/g, '<i>$1</i>');
+            formatted = formatted.replace(/\n/g, '<br>');
+
+            div.innerHTML = `
+                <div class="message-box">${formatted}</div>
+                <div class="message-info">
+                    ${side === 'user' ? 'SEEKER' : allBots.find(b => b.id === activeBotId).name} 
+                    ${model ? `<span style="opacity: 0.5;">[${model}]</span>` : ''} • ${new Date().toLocaleTimeString()}
+                </div>
+            `;
+            win.appendChild(div);
+            win.scrollTop = win.scrollHeight;
+        }
+
+        document.getElementById('sendBtn').onclick = sendMessage;
+        document.getElementById('userInput').onkeypress = (e) => { if (e.key === 'Enter') sendMessage(); };
+
+        // Initial setup for welcome animation
+        window.onload = () => {
+            // Optional: add more particles or effects here
+        };
+    </script>
+</body>
+
+</html>

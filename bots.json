@@ -1,0 +1,262 @@
+[
+    {
+        "id": "rigveda",
+        "name": "Rigveda",
+        "category": "Vedas",
+        "target_name": "Rigveda (Hymns of the Hotar)",
+        "description": "Ancient cosmic vibrations.",
+        "icon": "🔥",
+        "model_pref": "gemini",
+        "primary_scripture": "Rigveda Samhita"
+    },
+    {
+        "id": "yajurveda",
+        "name": "Yajurveda",
+        "category": "Vedas",
+        "target_name": "Yajurveda (Prose Mantras)",
+        "description": "The Veda of Rituals.",
+        "icon": "🍚",
+        "model_pref": "mistral",
+        "primary_scripture": "Yajurveda Samhita"
+    },
+    {
+        "id": "samaveda",
+        "name": "Samaveda",
+        "category": "Vedas",
+        "target_name": "Samaveda (Chants & Melodies)",
+        "description": "The Veda of Melodies.",
+        "icon": "🎵",
+        "model_pref": "gemini",
+        "primary_scripture": "Samaveda Samhita"
+    },
+    {
+        "id": "atharvaveda",
+        "name": "Atharvaveda",
+        "category": "Vedas",
+        "target_name": "Atharvaveda (Daily Rituals)",
+        "description": "The Veda of Knowledge.",
+        "icon": "🌿",
+        "model_pref": "mistral",
+        "primary_scripture": "Atharvaveda Samhita"
+    },
+    {
+        "id": "garuda_puran",
+        "name": "Garuda Puran",
+        "category": "Puranas",
+        "target_name": "Garuda Purana (Preta Kalpa)",
+        "description": "Journey of the Soul.",
+        "icon": "🦅",
+        "model_pref": "mistral",
+        "primary_scripture": "Garuda Purana"
+    },
+    {
+        "id": "vishnu_puran",
+        "name": "Vishnu Puran",
+        "category": "Puranas",
+        "target_name": "Vishnu Purana",
+        "description": "Chronicle of the Preserver.",
+        "icon": "🐚",
+        "model_pref": "gemini",
+        "primary_scripture": "Vishnu Purana"
+    },
+    {
+        "id": "shiva_puran",
+        "name": "Shiva Puran",
+        "category": "Puranas",
+        "target_name": "Shiva Purana",
+        "description": "Wisdom of the Auspicious.",
+        "icon": "🔱",
+        "model_pref": "gemini",
+        "primary_scripture": "Shiva Purana"
+    },
+    {
+        "id": "bhagavata_puran",
+        "name": "Bhagavata Puran",
+        "category": "Puranas",
+        "target_name": "Bhagavata Purana",
+        "description": "The Book of Devotion.",
+        "icon": "🐄",
+        "model_pref": "gemini",
+        "primary_scripture": "Srimad Bhagavatam"
+    },
+    {
+        "id": "brahma_puran",
+        "name": "Brahma Puran",
+        "category": "Puranas",
+        "target_name": "Brahma Purana",
+        "description": "First of the Puranas.",
+        "icon": "🕉️",
+        "model_pref": "mistral",
+        "primary_scripture": "Brahma Purana"
+    },
+    {
+        "id": "padma_puran",
+        "name": "Padma Puran",
+        "category": "Puranas",
+        "target_name": "Padma Purana",
+        "description": "Lore of the Lotus.",
+        "icon": "🌸",
+        "model_pref": "mistral",
+        "primary_scripture": "Padma Purana"
+    },
+    {
+        "id": "naradiya_puran",
+        "name": "Naradiya Puran",
+        "category": "Puranas",
+        "target_name": "Naradiya Purana",
+        "description": "Narada's wisdom.",
+        "icon": "🪕",
+        "model_pref": "gemini",
+        "primary_scripture": "Naradiya Purana"
+    },
+    {
+        "id": "markandeya_puran",
+        "name": "Markandeya Puran",
+        "category": "Puranas",
+        "target_name": "Markandeya Purana",
+        "description": "Wisdom of the Mother.",
+        "icon": "⚔️",
+        "model_pref": "mistral",
+        "primary_scripture": "Markandeya Purana"
+    },
+    {
+        "id": "agni_puran",
+        "name": "Agni Puran",
+        "category": "Puranas",
+        "target_name": "Agni Purana",
+        "description": "Knowledge of the Fire.",
+        "icon": "🔥",
+        "model_pref": "gemini",
+        "primary_scripture": "Agni Purana"
+    },
+    {
+        "id": "bhavishya_puran",
+        "name": "Bhavishya Puran",
+        "category": "Puranas",
+        "target_name": "Bhavishya Purana",
+        "description": "Predictions of Future.",
+        "icon": "🔮",
+        "model_pref": "mistral",
+        "primary_scripture": "Bhavishya Purana"
+    },
+    {
+        "id": "brahma_vaivarta",
+        "name": "Brahma Vaivarta",
+        "category": "Puranas",
+        "target_name": "Brahma Vaivarta Purana",
+        "description": "Cosmic Transformation.",
+        "icon": "💫",
+        "model_pref": "gemini",
+        "primary_scripture": "Brahma Vaivarta Purana"
+    },
+    {
+        "id": "linga_puran",
+        "name": "Linga Puran",
+        "category": "Puranas",
+        "target_name": "Linga Purana",
+        "description": "Origin of the Universe.",
+        "icon": "🪔",
+        "model_pref": "gemini",
+        "primary_scripture": "Linga Purana"
+    },
+    {
+        "id": "varaha_puran",
+        "name": "Varaha Puran",
+        "category": "Puranas",
+        "target_name": "Varaha Purana",
+        "description": "Wisdom of the Boar.",
+        "icon": "🐗",
+        "model_pref": "mistral",
+        "primary_scripture": "Varaha Purana"
+    },
+    {
+        "id": "skanda_puran",
+        "name": "Skanda Puran",
+        "category": "Puranas",
+        "target_name": "Skanda Purana",
+        "description": "Largest of the Puranas.",
+        "icon": "🚩",
+        "model_pref": "gemini",
+        "primary_scripture": "Skanda Purana"
+    },
+    {
+        "id": "vamana_puran",
+        "name": "Vamana Puran",
+        "category": "Puranas",
+        "target_name": "Vamana Purana",
+        "description": "Wisdom of the Dwarf.",
+        "icon": "👣",
+        "model_pref": "mistral",
+        "primary_scripture": "Vamana Purana"
+    },
+    {
+        "id": "kurma_puran",
+        "name": "Kurma Puran",
+        "category": "Puranas",
+        "target_name": "Kurma Purana",
+        "description": "Lore of the Tortoise.",
+        "icon": "🐢",
+        "model_pref": "gemini",
+        "primary_scripture": "Kurma Purana"
+    },
+    {
+        "id": "matsya_puran",
+        "name": "Matsya Puran",
+        "category": "Puranas",
+        "target_name": "Matsya Purana",
+        "description": "Secrets of the Fish.",
+        "icon": "🐟",
+        "model_pref": "mistral",
+        "primary_scripture": "Matsya Purana"
+    },
+    {
+        "id": "brahmanda_puran",
+        "name": "Brahmanda Puran",
+        "category": "Puranas",
+        "target_name": "Brahmanda Purana",
+        "description": "The Cosmic Egg.",
+        "icon": "🌌",
+        "model_pref": "gemini",
+        "primary_scripture": "Brahmanda Purana"
+    },
+    {
+        "id": "krishna",
+        "name": "Lord Krishna",
+        "category": "Characters",
+        "target_name": "Lord Krishna (Mahabharata & Bhagavatam)",
+        "description": "The Divine Playwright.",
+        "icon": "🦚",
+        "model_pref": "gemini",
+        "primary_scripture": "Srimad Bhagavatam & Bhagavad Gita"
+    },
+    {
+        "id": "rama",
+        "name": "Lord Rama",
+        "category": "Characters",
+        "target_name": "Lord Rama (Ramayana)",
+        "description": "The Ideal Guardian.",
+        "icon": "🏹",
+        "model_pref": "mistral",
+        "primary_scripture": "Valmiki Ramayana"
+    },
+    {
+        "id": "jyotish",
+        "name": "Jyotish",
+        "category": "Knowledge",
+        "target_name": "Jyotish Shastra (Vedanga Astronomy)",
+        "description": "The Cosmic Eye.",
+        "icon": "✨",
+        "model_pref": "mistral",
+        "primary_scripture": "Brihat Parashara Hora Shastra"
+    },
+    {
+        "id": "ayurveda",
+        "name": "Ayurveda",
+        "category": "Knowledge",
+        "target_name": "Ayurveda (Charaka)",
+        "description": "Science of Healing.",
+        "icon": "🌿",
+        "model_pref": "mistral",
+        "primary_scripture": "Charaka Samhita"
+    }
+]

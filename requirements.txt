@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+google-generativeai
+mistralai
+pydantic
+python-dotenv
+gunicorn
