@@ -39,6 +39,7 @@
             color: var(--text-primary);
             font-family: 'Urbanist', sans-serif;
             height: 100vh;
+            height: 100dvh;
             overflow: hidden;
             background-image:
                 radial-gradient(circle at 50% 50%, rgba(20, 15, 10, 0.8), var(--royal-bg)),
@@ -474,19 +475,37 @@
         /* Mobile Responsive */
         @media (max-width: 900px) {
             .mobile-toggle {
-                display: block;
+                display: flex;
+                align-items: center;
+                gap: 8px;
             }
 
             .sidebar {
                 position: fixed;
-                left: -380px;
+                left: -280px;
                 height: 100%;
-                width: 300px;
-                box-shadow: 20px 0 50px rgba(0, 0, 0, 0.5);
+                width: 280px;
+                box-shadow: 20px 0 50px rgba(0, 0, 0, 0.7);
+                background: rgba(15, 12, 10, 0.98);
+                /* Less transparent on mobile for readability */
+                z-index: 100;
             }
 
             .sidebar.open {
                 left: 0;
+            }
+
+            #sidebarOverlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.8);
+                backdrop-filter: blur(4px);
+                z-index: 90;
+            }
+
+            #sidebarOverlay.active {
+                display: block;
             }
 
             .main-chat {
@@ -494,46 +513,122 @@
             }
 
             .chat-header {
-                padding: 1.5rem 1.5rem 1.5rem 5rem;
+                padding: 1rem 1rem 1rem 5.5rem;
+                height: 80px;
             }
 
             .chat-header h1 {
-                font-size: 1.4rem;
+                font-size: 1.2rem;
+            }
+
+            #activeBotSource {
+                font-size: 0.65rem !important;
             }
 
             .chat-window {
-                padding: 1.5rem;
+                padding: 1.5rem 1rem;
             }
 
             .message {
-                max-width: 95%;
+                max-width: 92%;
+                margin-bottom: 2rem;
             }
 
             .message-box {
-                padding: 1rem;
+                padding: 1.2rem;
                 font-size: 1rem;
+                line-height: 1.6;
+            }
+
+            .message-info {
+                font-size: 0.7rem;
             }
 
             .input-area {
                 padding: 1rem;
+                background: var(--royal-bg);
+            }
+
+            .input-container {
+                padding: 0.4rem;
+            }
+
+            input {
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+
+            .mobile-close {
+                display: block !important;
+            }
+
+            .send-btn {
+                padding: 0 1.5rem;
+                font-size: 0.9rem;
             }
 
             .welcome-logo {
-                font-size: 3rem;
+                font-size: 2.5rem;
                 letter-spacing: 0.3rem;
             }
 
+            .welcome-subtitle {
+                font-size: 1rem;
+                letter-spacing: 0.2rem;
+                margin-bottom: 2rem;
+            }
+
             .welcome-content {
-                padding: 2rem;
-                margin: 1rem;
+                padding: 2rem 1.5rem;
+                margin: 1.5rem;
+                width: calc(100% - 3rem);
             }
 
             .enter-btn {
                 padding: 1rem 2rem;
+                font-size: 1.1rem;
+                width: 100%;
+            }
+
+            .bot-item {
+                padding: 1rem;
+                gap: 1rem;
             }
 
             .bot-item:hover {
                 transform: none;
+            }
+
+            .bot-icon-circle {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+
+            .sidebar-header {
+                padding: 2rem 1.5rem;
+            }
+
+            .category-nav {
+                padding: 0.8rem;
+            }
+
+            .cat-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Essential for small mobile height */
+        @media (max-height: 500px) {
+            #welcomeOverlay {
+                align-items: flex-start;
+                padding-top: 2rem;
+                overflow-y: auto;
+            }
+
+            .welcome-content {
+                margin-bottom: 2rem;
             }
         }
     </style>
@@ -554,8 +649,14 @@
     </div>
 
     <div class="app-container" id="appContainer">
-        <button class="mobile-toggle" onclick="toggleSidebar()">ARCHIVE</button>
+        <div id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+        <button class="mobile-toggle" onclick="toggleSidebar()">
+            <span>☰</span> ARCHIVE
+        </button>
         <aside class="sidebar" id="sidebar">
+            <button class="mobile-close" onclick="toggleSidebar(false)"
+                style="display: none; position: absolute; top: 1rem; right: 1rem; background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 0.5rem; cursor: pointer; font-family: 'Cinzel', serif; z-index: 101;">✕
+                CLOSE</button>
             <div class="sidebar-header">
                 <h2>THE ARCHIVE</h2>
                 <div style="font-size: 0.75rem; color: var(--gold); letter-spacing: 0.4rem; font-family: 'Cinzel';">
@@ -692,11 +793,11 @@
 
         function toggleSidebar(force) {
             const sidebar = document.getElementById('sidebar');
-            if (typeof force === 'boolean') {
-                sidebar.classList.toggle('open', force);
-            } else {
-                sidebar.classList.toggle('open');
-            }
+            const overlay = document.getElementById('sidebarOverlay');
+            const isOpen = typeof force === 'boolean' ? force : !sidebar.classList.contains('open');
+
+            sidebar.classList.toggle('open', isOpen);
+            overlay.classList.toggle('active', isOpen);
         }
 
         async function sendMessage() {
